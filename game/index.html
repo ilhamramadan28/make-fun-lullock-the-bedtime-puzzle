@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — the bedtime puzzle that dims you to sleep</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #0b1026;
+    overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+  #stage.dragging { cursor: grabbing; }
+  .caption {
+    position: fixed;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #dfe6f5;
+    pointer-events: none;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+    user-select: none;
+  }
+  #title {
+    top: 26px;
+    font-size: 34px;
+    letter-spacing: 0.35em;
+    text-indent: 0.35em;
+    font-weight: normal;
+  }
+  #subtitle {
+    top: 72px;
+    font-size: 15px;
+    font-style: italic;
+    color: #b9c4de;
+    letter-spacing: 0.08em;
+  }
+  #hint {
+    bottom: 22px;
+    font-size: 13px;
+    color: #8d99bb;
+    letter-spacing: 0.06em;
+  }
+  #mute {
+    position: fixed;
+    right: 18px;
+    bottom: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #c9d2e8;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  #mute:hover { background: rgba(255, 255, 255, 0.14); }
+  #again {
+    position: fixed;
+    left: 50%;
+    top: 68%;
+    transform: translateX(-50%);
+    display: none;
+    background: rgba(255, 255, 255, 0.09);
+    color: #eef2fb;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 24px;
+    padding: 11px 26px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  #again:hover { background: rgba(255, 255, 255, 0.17); }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="caption" id="title">LULLOCK</div>
+<div class="caption" id="subtitle">turn the rings until the moons rest</div>
+<div class="caption" id="hint">drag a ring to turn it &nbsp;·&nbsp; ← → turn the chosen ring &nbsp;·&nbsp; 1 / 2 choose a ring &nbsp;·&nbsp; M mute</div>
+<button id="mute" type="button">sound on</button>
+<button id="again" type="button">begin again</button>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
